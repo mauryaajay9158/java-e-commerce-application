@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>My Cart</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            padding: 0 20px;
+
+            font-family: Arial, sans-serif;
+
+            background-color: white;
+
+            color: #222;
+
+        }
+
+
+        /* HEADER */
+
+        .header {
+
+            height: 65px;
+
+            border-top: 2px solid #333;
+
+            border-bottom: 1px solid #ddd;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background-color: #fafafa;
+
+        }
+
+        .header h1 {
+
+            margin: 0;
+
+            font-size: 24px;
+
+        }
+
+
+        /* NAVIGATION */
+
+        .navigation {
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 35px;
+
+            border-bottom: 1px solid #ddd;
+
+        }
+
+        .navigation a {
+
+            text-decoration: none;
+
+            color: #333;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+        }
+
+        .navigation a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* PAGE */
+
+        .container {
+
+            width: 80%;
+
+            margin: 30px auto;
+
+        }
+
+
+        h2 {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* CART ITEM */
+
+        .cart-item {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border: 1px solid #ddd;
+
+            padding: 15px;
+
+            margin-bottom: 10px;
+
+            background-color: #fafafa;
+
+        }
+
+
+        .product-name {
+
+            width: 35%;
+
+            font-weight: bold;
+
+        }
+
+
+        .product-price {
+
+            width: 25%;
+
+        }
+
+
+        /* REMOVE */
+
+        .remove-button {
+
+            background-color: #eee;
+
+            border: 1px solid #aaa;
+
+            border-radius: 4px;
+
+            padding: 7px 12px;
+
+            cursor: pointer;
+
+        }
+
+
+        .remove-button:hover {
+
+            background-color: #ddd;
+
+        }
+
+
+        /* TOTAL */
+
+        .total {
+
+            text-align: right;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-top: 20px;
+
+        }
+
+
+        /* BUTTON AREA */
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            margin-top: 25px;
+
+        }
+
+
+        .button {
+
+            padding: 10px 20px;
+
+            border: 1px solid #aaa;
+
+            border-radius: 4px;
+
+            background-color: #ddd;
+
+            color: #444;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+        }
+
+
+        .button:hover {
+
+            background-color: #ccc;
+
+        }
+
+
+        /* SUCCESS */
+
+        .success {
+
+            border: 1px solid #9ccc9c;
+
+            background-color: #e8f5e8;
+
+            color: #287a28;
+
+            padding: 15px;
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* ORDERED ITEMS */
+
+        .ordered-section {
+
+            margin-top: 40px;
+
+            border-top: 1px solid #ddd;
+
+            padding-top: 20px;
+
+        }
+
+
+        .ordered-section h3 {
+
+            text-align: center;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .ordered-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
+
+            margin-bottom: 8px;
+
+            background-color: #f8f8f8;
+
+        }
+
+
+        .ordered-total {
+
+            text-align: right;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+
+            height: 52px;
+
+            background-color: #f7f7f7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #777;
+
+            font-size: 12px;
+
+            margin-top: 50px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>
+        Welcome to Our Online Store
+    </h1>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<div class="navigation">
+
+    <a href="/">
+        Home
+    </a>
+
+    <a href="/cart">
+        Cart
+    </a>
+
+    <a
+        href="/login"
+        th:if="${username == null}">
+
+        Login
+
+    </a>
+
+    <a
+        href="/register"
+        th:if="${username == null}">
+
+        Register
+
+    </a>
+
+    <a
+        href="/orders"
+        th:if="${username != null}">
+
+        My Orders
+
+    </a>
+
+    <a
+        href="/logout"
+        th:if="${username != null}">
+
+        Logout
+
+    </a>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="container">
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div
+        class="success"
+        th:if="${orderSuccess}">
+
+        ✓ Item ordered successfully!
+
+    </div>
+
+
+    <!-- CART -->
+
+    <h2>
+        My Cart
+    </h2>
+
+
+    <!-- CART ITEMS -->
+
+    <div
+        th:if="${!cart.isEmpty()}">
+
+        <div
+            class="cart-item"
+            th:each="p : ${cart}">
+
+
+            <div class="product-name">
+
+                <span th:text="${p.name}">
+                    Product
+                </span>
+
+            </div>
+
+
+            <div class="product-price">
+
+                ₹<span th:text="${p.price}">
+                    0
+                </span>
+
+            </div>
+
+
+            <form
+                th:action="@{/cart/remove/{id}(id=${p.id})}"
+                method="post">
+
+                <button
+                    type="submit"
+                    class="remove-button">
+
+                    Remove
+
+                </button>
+
+            </form>
+
+
+        </div>
+
+
+        <!-- TOTAL -->
+
+        <div class="total">
+
+            Total:
+
+            ₹<span th:text="${total}">
+                0
+            </span>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+
+            <!-- CONTINUE SHOPPING -->
+
+            <a
+                href="/"
+                class="button">
+
+                Continue Shopping
+
+            </a>
+
+
+            <!-- BUY NOW -->
+
+           <a
+    href="/buy-cart"
+    class="button">
+
+    Buy Now
+
+</a>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- EMPTY CART -->
+
+    <div
+        th:if="${cart.isEmpty()}"
+        style="text-align:center;">
+
+        <p>
+            Your cart is empty.
+        </p>
+
+        <a
+            href="/"
+            class="button">
+
+            Continue Shopping
+
+        </a>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- ORDERED ITEMS -->
+    <!-- ============================= -->
+
+    <div
+        class="ordered-section"
+        th:if="${orderSuccess}">
+
+
+        <h3>
+            Ordered Items
+        </h3>
+
+
+        <div
+            class="ordered-item"
+            th:each="p : ${orderedItems}">
+
+
+            <span
+                th:text="${p.name}">
+
+                Product
+
+            </span>
+
+
+            <span>
+
+                ₹<span
+                    th:text="${p.price}">
+
+                    0
+
+                </span>
+
+            </span>
+
+
+        </div>
+
+
+        <div class="ordered-total">
+
+            Order Total:
+
+            ₹<span
+                th:text="${orderedTotal}">
+
+                0
+
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    © 2026 Online Store. All rights reserved.
+
+</div>
+
+
+</body>
+
+</html>

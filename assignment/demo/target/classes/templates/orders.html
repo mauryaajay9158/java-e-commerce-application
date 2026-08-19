@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>My Orders</title>
+
+</head>
+
+<body>
+
+<h2>My Orders</h2>
+
+<a href="/">
+    Home
+</a>
+
+<hr>
+
+<div th:each="o : ${orders}">
+
+    <p>
+
+        <b th:text="${o.productName}"></b>
+
+        -
+
+        ₹<span th:text="${o.price}"></span>
+
+        -
+
+        <span th:text="${o.orderDate}"></span>
+
+        -
+
+        Status: Delivered
+
+    </p>
+
+</div>
+
+</body>
+
+</html>

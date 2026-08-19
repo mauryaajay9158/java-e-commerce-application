@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Category</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: #222;
+        }
+
+        .header {
+            height: 65px;
+            border-top: 2px solid #333;
+            border-bottom: 1px solid #ddd;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background-color: #fafafa;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .navigation {
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 35px;
+
+            border-bottom: 1px solid #ddd;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+
+        .sale-banner {
+            height: 58px;
+
+            background-color: #ddd;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: bold;
+        }
+
+        .category-title {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .category-title h2 {
+            margin: 0;
+        }
+
+        .products {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            padding: 20px;
+
+            border-bottom: 1px solid #ddd;
+        }
+
+        .product-card {
+
+            width: 220px;
+
+            min-height: 210px;
+
+            border: 1px solid #d5d5d5;
+
+            border-radius: 4px;
+
+            text-align: center;
+
+            padding: 15px;
+
+            background-color: #fafafa;
+        }
+
+        .product-image {
+
+            height: 55px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #777;
+        }
+
+        .product-name {
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            margin: 10px 0;
+        }
+
+        .product-category {
+
+            font-size: 12px;
+
+            color: #777;
+
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+
+            font-size: 11px;
+
+            color: #777;
+
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+
+            font-size: 15px;
+
+            margin-bottom: 12px;
+        }
+
+        .button {
+
+            padding: 8px 12px;
+
+            border: 1px solid #aaa;
+
+            border-radius: 4px;
+
+            background-color: #ddd;
+
+            color: #444;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            text-decoration: none;
+        }
+
+        .button:hover {
+
+            background-color: #ccc;
+        }
+
+        .footer {
+
+            height: 52px;
+
+            background-color: #f7f7f7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #777;
+
+            font-size: 12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>
+        Welcome to Our Online Store
+    </h1>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<div class="navigation">
+
+    <a href="/">
+        Home
+    </a>
+
+    <a href="/cart">
+        Cart
+    </a>
+
+    <a
+        href="/login"
+        th:if="${username == null}">
+
+        Login
+
+    </a>
+
+    <a
+        href="/register"
+        th:if="${username == null}">
+
+        Register
+
+    </a>
+
+    <a
+        href="/orders"
+        th:if="${username != null}">
+
+        My Orders
+
+    </a>
+
+    <a
+        href="/logout"
+        th:if="${username != null}">
+
+        Logout
+
+    </a>
+
+</div>
+
+
+<!-- SALE -->
+
+<div class="sale-banner">
+
+    Big Sale! Up to 50% off on selected items!
+
+</div>
+
+
+<!-- CATEGORY -->
+
+<div class="category-title">
+
+    <h2 th:text="${category}">
+        Category
+    </h2>
+
+</div>
+
+
+<!-- PRODUCTS -->
+
+<div class="products">
+
+    <div
+        class="product-card"
+        th:each="p : ${products}">
+
+        <div class="product-image">
+
+            🖼 Product Image
+
+        </div>
+
+        <div
+            class="product-name"
+            th:text="${p.name}">
+
+            Product Name
+
+        </div>
+
+        <div
+            class="product-category"
+            th:text="${p.category}">
+
+            Category
+
+        </div>
+
+        <div class="product-description">
+
+            High quality product available
+            at a great price.
+
+        </div>
+
+        <div class="product-price">
+
+            ₹<span th:text="${p.price}">
+                0
+            </span>
+
+        </div>
+
+
+        <!-- VIEW -->
+
+        <a
+            class="button"
+            th:href="@{/product/{id}(id=${p.id})}">
+
+            View
+
+        </a>
+
+
+        <!-- ADD TO CART -->
+
+        <form
+            th:action="@{/cart/add/{id}(id=${p.id})}"
+            method="post"
+            style="display:inline;">
+
+            <button
+                type="submit"
+                class="button">
+
+                Add to Cart
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    © 2024 Online Store. All rights reserved.
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Online Store</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 0 20px;
+
+            font-family: Arial, sans-serif;
+
+            background-color: white;
+
+            color: #222;
+
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .header {
+
+            height: 65px;
+
+            border-top: 2px solid #333;
+
+            border-bottom: 1px solid #ddd;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background-color: #fafafa;
+
+        }
+
+        .header h1 {
+
+            font-size: 24px;
+
+            margin: 0;
+
+            font-weight: bold;
+
+        }
+
+
+        /* ================= NAVIGATION ================= */
+
+        .navigation {
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 35px;
+
+            border-bottom: 1px solid #ddd;
+
+        }
+
+        .navigation a {
+
+            text-decoration: none;
+
+            color: #333;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+        }
+
+        .navigation a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* ================= SEARCH ================= */
+
+        .search-section {
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        .search-box {
+
+            width: 300px;
+
+            height: 35px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 4px;
+
+            padding: 8px 10px;
+
+            font-size: 13px;
+
+        }
+
+
+        /* ================= SALE ================= */
+
+        .sale-banner {
+
+            height: 58px;
+
+            background-color: #ddd;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* ================= CATEGORIES ================= */
+
+        .categories {
+
+            min-height: 83px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-around;
+
+            border-bottom: 1px solid #ddd;
+
+        }
+
+        .category-button {
+
+            width: 160px;
+
+            height: 47px;
+
+            background-color: #fafafa;
+
+            border: 1px solid #ccc;
+
+            border-radius: 4px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            color: #222;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        .category-button:hover {
+
+            background-color: #eee;
+
+        }
+
+
+        /* ================= PRODUCTS ================= */
+
+        .products {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            padding: 30px 20px;
+
+            border-bottom: 1px solid #ddd;
+
+            min-height: 250px;
+
+        }
+
+
+        /* ================= PRODUCT CARD ================= */
+
+        .product-card {
+
+            width: 220px;
+
+            min-height: 205px;
+
+            border: 1px solid #d5d5d5;
+
+            border-radius: 4px;
+
+            text-align: center;
+
+            padding: 15px;
+
+            background-color: #fafafa;
+
+        }
+
+
+        .product-image {
+
+            height: 60px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            color: #777;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .product-name {
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .product-category {
+
+            font-size: 11px;
+
+            color: #777;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .product-description {
+
+            font-size: 11px;
+
+            color: #777;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .product-price {
+
+            font-size: 14px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .add-cart {
+
+            background-color: #ddd;
+
+            border: 1px solid #aaa;
+
+            border-radius: 4px;
+
+            padding: 8px 14px;
+
+            font-size: 13px;
+
+            color: #444;
+
+            cursor: pointer;
+
+        }
+
+        .add-cart:hover {
+
+            background-color: #ccc;
+
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+
+            height: 52px;
+
+            background-color: #f7f7f7;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            color: #777;
+
+            font-size: 12px;
+
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 800px) {
+
+            .categories {
+
+                flex-wrap: wrap;
+
+                gap: 10px;
+
+                padding: 15px;
+
+            }
+
+            .navigation {
+
+                gap: 15px;
+
+            }
+
+            .products {
+
+                justify-content: center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <h1>
+        Welcome to Our Online Store
+    </h1>
+
+</div>
+
+
+<!-- ================= NAVIGATION ================= -->
+
+<div class="navigation">
+
+    <a href="/">
+        Home
+    </a>
+
+    <a href="/cart">
+        Cart
+    </a>
+
+    <a href="/login"
+       th:if="${username == null}">
+        Login
+    </a>
+
+    <a href="/register"
+       th:if="${username == null}">
+        Register
+    </a>
+
+    <a href="/orders"
+       th:if="${username != null}">
+        My Orders
+    </a>
+
+    <a href="/logout"
+       th:if="${username != null}">
+        Logout
+    </a>
+
+</div>
+
+
+<!-- ================= SEARCH ================= -->
+
+<div class="search-section">
+
+    <input
+        type="text"
+        class="search-box"
+        placeholder="Search for products..."
+    >
+
+</div>
+
+
+<!-- ================= SALE ================= -->
+
+<div class="sale-banner">
+
+    Big Sale! Up to 50% off on selected items!
+
+</div>
+
+
+<!-- ================= CATEGORIES ================= -->
+<div class="categories">
+
+    <a
+        href="/category/electronics"
+        class="category-button">
+
+        Electronics
+
+    </a>
+
+    <a
+        href="/category/clothing"
+        class="category-button">
+
+        Clothing
+
+    </a>
+
+    <a
+        href="/category/home-kitchen"
+        class="category-button">
+
+        Home &amp; Kitchen
+
+    </a>
+
+    <a
+        href="/category/sports"
+        class="category-button">
+
+        Sports
+
+    </a>
+
+</div>
+<!-- ================= PRODUCTS ================= -->
+
+<div class="products">
+
+
+    <div
+        class="product-card"
+        th:each="p : ${products}">
+
+
+        <!-- PRODUCT IMAGE -->
+
+        <div class="product-image">
+
+            🖼 Product Image
+
+        </div>
+
+
+        <!-- PRODUCT NAME -->
+
+        <div
+            class="product-name"
+            th:text="${p.name}">
+
+            Product Name
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div
+            class="product-category"
+            th:text="${p.category}">
+
+            Category
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="product-description">
+
+            High quality product available
+            at a great price.
+
+        </div>
+
+
+        <!-- PRICE -->
+
+        <div class="product-price">
+
+            ₹<span
+                th:text="${p.price}">
+                0
+            </span>
+
+        </div>
+
+
+        <!-- ADD TO CART -->
+
+        <form
+            th:action="@{/cart/add/{id}(id=${p.id})}"
+            method="post">
+
+            <button
+                type="submit"
+                class="add-cart">
+
+                Add to Cart
+
+            </button>
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    © 2024 Online Store. All rights reserved.
+
+</div>
+
+
+</body>
+
+</html>

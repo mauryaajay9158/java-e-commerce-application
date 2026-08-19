@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Product Details</title>
+
+</head>
+
+<body>
+
+<a href="/">
+    ← Home
+</a>
+
+<h2 th:text="${product.name}"></h2>
+
+<p>
+    Category:
+    <span th:text="${product.category}"></span>
+</p>
+
+<p>
+    Price:
+    ₹<span th:text="${product.price}"></span>
+</p>
+
+<p>
+    This is a simple product description.
+</p>
+
+<form
+    th:action="@{/cart/add/{id}(id=${product.id})}"
+    method="post">
+
+    <button>
+        Add to Cart
+    </button>
+
+</form>
+
+<form
+    th:action="@{/buy/{id}(id=${product.id})}"
+    method="post">
+
+    <button>
+        Buy Now
+    </button>
+
+</form>
+
+</body>
+
+</html>
